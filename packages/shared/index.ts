@@ -2,6 +2,9 @@ import { z } from 'zod';
 import type { Briefing } from './assistant.ts';
 import type { Trial, TrialAttempt } from './trials.ts';
 import type { RunTelemetry, metricsSchema } from './telemetry.ts';
+import type { RunState } from './run-state.ts';
+
+export type { RunState } from './run-state.ts';
 
 export const providerSchema = z.enum(['mock', 'codex', 'claude']);
 export type Provider = z.infer<typeof providerSchema>;
@@ -17,8 +20,6 @@ export const taskStates = [
   'cancelled',
 ] as const;
 export type TaskState = (typeof taskStates)[number];
-export type RunState =
-  'queued' | 'starting' | 'running' | 'completed' | 'failed' | 'cancelled' | 'paused' | 'orphaned';
 export const activeStates: RunState[] = ['queued', 'starting', 'running', 'orphaned'];
 export const allocationSchema = z.object({
   cpu: z.number().positive().max(1024).default(1),

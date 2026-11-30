@@ -21,10 +21,15 @@ function buildCommit() {
 
 export default defineConfig(() => ({
   define: { __WORKSPACE_BUILD_COMMIT__: JSON.stringify(buildCommit()) },
-  entry: ['apps/server/src/index.ts', 'apps/worker/src/index.ts', 'apps/launcher/src/index.ts'],
+  entry: [
+    'apps/server/src/index.ts',
+    'apps/worker/src/index.ts',
+    'apps/launcher/src/index.ts',
+    'apps/cloud/src/index.ts',
+  ],
   format: ['esm'],
   outDir: 'dist',
-  clean: ['!web/**', '!visual-review.html'],
+  clean: ['!web/**', '!cloud-web/**', '!visual-review.html'],
   splitting: true,
   sourcemap: true,
   target: 'node24',
