@@ -79,6 +79,10 @@ npm start
 
 项目区支持选择已有本地文件夹、只读查看 Codex / Claude Code 配置与历史，自动生成历史任务树，以及仅取消登记的安全移除。目录关联与读取范围见 [项目管理](docs/project-management.md)。
 
+## 私网云端试点
+
+`npm run start:cloud` 启动独立的只读网页与 API，供同一团队查看显式导出的项目和运行状态。配置、网关认证、部署与回滚见[试点说明](docs/cloud-pilot.md)。
+
 ## 原生会话监控
 
 日常开发继续使用原生 Codex / Claude Code CLI 或 VS Code、PyCharm 等 IDE 插件。侧栏 **Monitor / 监控** 汇总本机所有原生会话：客户端类型、所属项目、轮次状态（进行中、等待输入、中断、错误）、活跃度，以及错误、卡住、未关联项目等告警，同时显示工作台任务需要处理的事项和失败的实验。

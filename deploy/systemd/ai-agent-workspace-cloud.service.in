@@ -1,0 +1,21 @@
+[Unit]
+Description=AI Agent Workspace private cloud pilot
+After=network.target
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@RELEASE@
+EnvironmentFile=@CONFIG@/cloud.env
+ExecStart=@NODE@ @RELEASE@/dist/cloud/src/index.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

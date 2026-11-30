@@ -16,8 +16,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npx playwright install --with-deps chromium
+        if: runner.os == 'Linux'
       - run: npm run test:production
         if: runner.os == 'Linux'
+        env:
+          WORKSPACE_CLOUD_BROWSER_TEST: '1'
   browser:
     runs-on: ubuntu-latest
     steps:
